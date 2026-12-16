@@ -1,7 +1,7 @@
 ---
 name: "MDBList"
 guid: "cbca79d7-ecde-4030-833c-3862f3c3a737"
-version: "1.0.0.21"
+version: "1.0.0.22"
 targetAbi: "10.11.0.0"
 framework: "net9.0"
 overview: "Two-way sync of watched status and ratings, plus collection sync, against MDBList"
@@ -15,6 +15,11 @@ owner: "linaspurinis"
 artifacts:
 - "Jellyfin.Plugin.MDBList.dll"
 changelog: >
+  1.0.0.22: Fixed ratings pull, watched pull, and playback completion
+  timestamp updates on Jellyfin 12+ overwriting newer watch state or
+  ratings with stale cached BaseItem.UserData (Issue #5 / PR #6).
+
+
   1.0.0.21: Fixed the scrobble start not being sent when a client starts
   playback from the beginning without reporting a position, which left
   MDBList unaware of the playback for up to 15 minutes. Pre-rolls (cinema
