@@ -1,7 +1,7 @@
 ---
 name: "MDBList"
 guid: "cbca79d7-ecde-4030-833c-3862f3c3a737"
-version: "1.0.0.22"
+version: "1.0.0.23"
 targetAbi: "10.11.0.0"
 framework: "net9.0"
 overview: "Two-way sync of watched status and ratings, plus collection sync, against MDBList"
@@ -15,6 +15,12 @@ owner: "linaspurinis"
 artifacts:
 - "Jellyfin.Plugin.MDBList.dll"
 changelog: >
+  1.0.0.23: Avoided mutating Jellyfin's LibraryManager item cache after
+  saving UserData, skipped live pushes if an item was deleted while waiting
+  for the sync lock, and re-verified playback completion state on fresh DB
+  data before updating LastPlayedDate.
+
+
   1.0.0.22: Fixed ratings pull, watched pull, and playback completion
   timestamp updates on Jellyfin 12+ overwriting newer watch state or
   ratings with stale cached BaseItem.UserData (Issue #5 / PR #6).
